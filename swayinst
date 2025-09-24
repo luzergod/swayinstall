@@ -3,7 +3,7 @@
 echo "Step 1 - Updating system and preparing configuration directory..."
 sudo pacman -Syu
 
-CONF="$HOME/.config"
+CONF="/home/$USER/.config"
 if [ ! -d "$CONF" ]; then
     mkdir -p "$CONF"
     echo "Created configuration directory: $CONF"
