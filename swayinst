@@ -1,33 +1,50 @@
 #!/bin/sh
 
+echo "Step 1 - Updating system and preparing configuration directory..."
 sudo pacman -Syu
 
 CONF="$HOME/.config"
 if [ ! -d "$CONF" ]; then
     mkdir -p "$CONF"
+    echo "Created configuration directory: $CONF"
+else
+    echo "Configuration directory already exists: $CONF"
 fi
 
-# Fullinstall dependences
+###################################################################################################
+# Packages to install - edit these variables to customize your installation
+###################################################################################################
 DRIVERS="mesa libva-intel-driver vulkan-intel"
 SWAYBASE="sway wayland-protocols wlroots xdg-desktop-portal xdg-desktop-portal-wlr"
 SWAYUTILS="waybar swaybg swaymsg swayidle swaylock grim slurp foot ly wofi yazi"
-OTHERS="mako jq fzf fd ripgrep bat pulseaudio brightnessctl playerctl nmcli ffmpegthumbnailer imagemagick alsa-utils mpv eza" 
+OTHERS="mako jq fzf fd ripgrep bat pulseaudio brightnessctl playerctl nmcli\
+ ffmpegthumbnailer imagemagick alsa-utils mpv eza" 
 
 FULLINSTALL=($DRIVERS $SWAYBASE $SWAYUTILS $OTHERS)
 
-# Loop de instalação
+echo "Step 2 - Installing selected packages..."
+###################################################################################################
+# Install packages
+###################################################################################################
 for install in "${FULLINSTALL[@]}"; do    
+    echo "Installing: $install"
     sudo pacman -S $install
 done
 
-# Enable DM
+echo "Step 3 - Enabling LY display manager..."
 sudo systemctl enable ly.service
 
-# Copy config to .config
+echo "Step 4 - Copying default configuration files to $CONF..."
+###################################################################################################
+# Copy default configuration directories to user's .config
+###################################################################################################
 CTGPATH=("/etc/sway" "/etc/xdg/waybar" "/etc/ly" "/etc/wofi")
 
 for C in "${CTGPATH[@]}"; do
+    echo "Copying: $C"
     cp -R "$C" "$CONF"
 done
 
-echo "Complete!"
+echo "Step 5 - Basic installation complete!"
+echo "You will need to configure each file in $CONF manually to personalize your setup."
+echo "During installation, you could follow each step and confirm packages interactively."
