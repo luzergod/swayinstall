@@ -1,0 +1,33 @@
+#!/bin/sh
+
+sudo pacman -Syu
+
+CONF="$HOME/.config"
+if [ ! -d "$CONF" ]; then
+    mkdir -p "$CONF"
+fi
+
+# Fullinstall dependences
+DRIVERS="mesa libva-intel-driver vulkan-intel"
+SWAYBASE="sway wayland-protocols wlroots xdg-desktop-portal xdg-desktop-portal-wlr"
+SWAYUTILS="waybar swaybg swaymsg swayidle swaylock grim slurp foot ly wofi yazi"
+OTHERS="mako jq fzf fd ripgrep bat pulseaudio brightnessctl playerctl nmcli ffmpegthumbnailer imagemagick alsa-utils mpv eza" 
+
+FULLINSTALL=($DRIVERS $SWAYBASE $SWAYUTILS $OTHERS)
+
+# Loop de instalação
+for install in "${FULLINSTALL[@]}"; do    
+    sudo pacman -S $install
+done
+
+# Enable DM
+sudo systemctl enable ly.service
+
+# Copy config to .config
+CTGPATH=("/etc/sway" "/etc/xdg/waybar" "/etc/ly" "/etc/wofi")
+
+for C in "${CTGPATH[@]}"; do
+    cp -R "$C" "$CONF"
+done
+
+echo "Complete!"
