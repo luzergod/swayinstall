@@ -3,7 +3,7 @@
 echo "Step 1 - Updating system and preparing configuration directory..."
 sudo pacman -Syu
 
-CONF="$HOME/.config"
+CONF="/home/$USER/.config"
 if [ ! -d "$CONF" ]; then
     mkdir -p "$CONF"
     echo "Created configuration directory: $CONF"
@@ -42,7 +42,7 @@ CTGPATH=("/etc/sway" "/etc/xdg/waybar" "/etc/ly" "/etc/wofi")
 
 for C in "${CTGPATH[@]}"; do
     echo "Copying: $C"
-    cp -R "$C" "$CONF"
+    cp -R "$C" "$CONF/"
 done
 
 echo "Step 5 - Basic installation complete!"
